@@ -15,6 +15,19 @@ public class ChatClient {
         BufferedReader consoleReader = new BufferedReader(new InputStreamReader(System.in));
         BufferedReader serverReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+        Thread receiveThread = new Thread(() -> {
+           try {
+               String reply;
+
+               while((reply = serverReader.readLine()) != null) {
+                   System.out.println("服务器消息："+reply);
+               }
+           } catch (IOException e) {
+               System.out.println("与服务器的连接已断开！");
+           }
+        });
+        receiveThread.start();
+
         String message;
 
         while((message=consoleReader.readLine())!=null) {
@@ -25,9 +38,6 @@ public class ChatClient {
 
             writer.println(message);
 
-            String reply = serverReader.readLine();
-
-            System.out.println("服务器回复："+reply);
         }
         socket.close();
         System.out.println("已断开服务器连接！");
