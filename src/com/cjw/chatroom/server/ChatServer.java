@@ -15,6 +15,7 @@ public class ChatServer {
 
         ServerSocket serverSocket = new ServerSocket(8888);
         List<ClientHandler> clients = Collections.synchronizedList(new ArrayList<>());
+        int clientNumber=0;
         BufferedReader consoleReader = new BufferedReader(new InputStreamReader(System.in));
         System.out.println("服务器启动，正在等待客户端连接");
 
@@ -38,9 +39,13 @@ public class ChatServer {
         while(true) {
 
             Socket socket = serverSocket.accept();
-            System.out.println("客户端连接成功！");
 
-            ClientHandler handler = new ClientHandler(socket, clients);
+            clientNumber++;
+            char clientName = (char)('A'+clientNumber-1);
+
+            System.out.println("客户端"+clientName+"连接成功！");
+
+            ClientHandler handler = new ClientHandler(socket, clients, clientName);
 
             Thread thread = new Thread(handler);
 

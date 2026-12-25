@@ -13,10 +13,12 @@ public class ClientHandler implements Runnable {
     private Socket socket;
     private List<ClientHandler> clients;
     private PrintWriter writer;
+    private String clientName;
 
-    public ClientHandler(Socket socket, List<ClientHandler> clients) {
+    public ClientHandler(Socket socket, List<ClientHandler> clients, char clientName) {
         this.socket=socket;
         this.clients=clients;
+        this.clientName="客户端"+clientName;
     }
 
     public void sendMessage(String message) {
@@ -48,8 +50,8 @@ public class ClientHandler implements Runnable {
                 String message;
 
                 while ((message = reader.readLine()) != null) {
-                    System.out.println("收到客户端消息：" + message);
-                    writer.println("你好，客户端");
+                    System.out.println(clientName + "发送消息：" + message);
+                    writer.println("你好，"+clientName);
                 }
             }
 
@@ -57,7 +59,7 @@ public class ClientHandler implements Runnable {
             e.printStackTrace();
         } finally {
             clients.remove(this);
-            System.out.println("有客户端离开聊天室，当前在线人数："+clients.size());
+            System.out.println(clientName+"离开聊天室，当前在线人数："+clients.size());
         }
     }
 
