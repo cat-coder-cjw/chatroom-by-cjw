@@ -24,11 +24,13 @@ public class ChatServer {
                 String message;
 
                 while((message = consoleReader.readLine())!=null) {
+
                     synchronized (clients) {
                         for (ClientHandler  client : clients) {
                             client.sendMessage("管理员:"+message);
                         }
                     }
+
                 }
             } catch (IOException e) {
                 e.printStackTrace();

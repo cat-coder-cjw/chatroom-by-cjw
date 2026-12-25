@@ -27,6 +27,7 @@ public class ClientHandler implements Runnable {
 
     @Override
     public void run() {
+        boolean registered=false;
         try {
             //外层try-catch：处理可能出现的IOException
 
@@ -45,6 +46,7 @@ public class ClientHandler implements Runnable {
                 //这样sendMessage（）方法也能访问它，实现服务器主动发送消息
                 this.writer=output;
                 clients.add(this);
+                registered=true;
                 writer.println("欢迎连接聊天室！");
 
                 String message;
@@ -58,8 +60,10 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-            clients.remove(this);
-            System.out.println(clientName+"离开聊天室，当前在线人数："+clients.size());
+            if (registered) {
+                clients.remove(this);
+                System.out.println(clientName + "离开聊天室，当前在线人数：" + clients.size());
+            }
         }
     }
 
